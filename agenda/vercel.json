@@ -1,6 +1,18 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://automacao-crm-gitex.vercel.app/api/$1"
+    },
+    {
+      "source": "/",
+      "destination": "https://automacao-crm-gitex.vercel.app/agenda"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://automacao-crm-gitex.vercel.app/agenda/$1"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -8,6 +20,10 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://*.gohighlevel.com https://*.leadconnectorhq.com https://*.msgsndr.com"
         }
       ]
     }
